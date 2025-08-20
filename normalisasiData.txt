@@ -1,0 +1,33 @@
+PT Punya Saya
+
+UNF
+TrPenjualan =
+NamaPembeli +KodePembeli + alamatPembeli + nomorPenjualan + tglPenjualan +jenisPenjualan + kodeJenisPenjualan
++ {kodeBarang + namaBarang + Qty + satuan + harga + jumlah + total + jumlahBayar + sisa + kembali} +
+bagian + namaKaryawan + kodeKaryawan + namaPenerima
+
+
+1NF
+NamaPembeli + @KodePembeli + alamatPembeli + @nomorPenjualan + tglPenjualan + jenisPenjualan + @kodeJenisPenjualan
++ @kodeBarang + namaBarang + Qty + satuan + harga + bagian + namaKaryawan + @kodeKaryawan + namaPenerima +
+tlpPembeli + alamatKaryawan + tlpKaryawan + kodeBagian
+
+2NF
+TrHeaderPenjualan =
+ NamaPembeli + @nomorPenjualan + @KodePembeli + tglPenjualan + alamatPembeli + tlpPembeli + jenisPenjualan + @kodeJenisPenjualan
++ bagian + kodeBagian + namaKaryawan + @kodeKaryawan + namaPenerima + alamatKaryawan + tlpKaryawan
+
+TrDetailPenjualan =
+@KodeBarang + @nomorPenjualan + Qty
+
+MsBarang =
+@KodeBarang + KodeJenisBarang + namaBarang + jenisBarang + harga + Qty
+
+3NF
+MsPembeli = @kodePembeli + namaPembeli + alamatPembeli + tlpPembeli
+MsKaryawan = @kodeKaryawan + namaKaryawan + #kodeBagian + alamatKaryawan + tlpKaryawan
+MsBagian = @KodeBagian + bagian
+MsBarang = @KodeBarang + namaBarang + #KodeJenisBarang + Harga + Satuan + Qty
+MsJenisBarang = @KodeJenisBarang + jenisBarang
+TrHeaderPenjualan = @nomorPenjualan + tglPenjualan + #KodePembeli + #KodeKaryawan
+TrDetailPenjualan = #nomorPenjualan + @kodeJenisPenjualan + jenisPenjualan + #KodeBarang + Qty
